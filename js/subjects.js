@@ -14,6 +14,8 @@ import machines from './units/science/machines.js';
 import weather from './units/science/weather.js';
 import materials from './units/science/materials.js';
 import coding from './units/math/coding.js';
+import groups from './units/math/groups.js';
+import chance from './units/math/chance.js';
 import echo from './units/french/echo-mia.js';
 import thennow from './units/social/thennow.js';
 import world from './units/social/world.js';
@@ -27,7 +29,7 @@ import nombres from './units/french/nombres.js';
 export const SUBJECTS = [
   {
     id: 'math', name: 'Math', frName: 'Les maths', emoji: '🔢', color: '#ff7a59', bilingual: true,
-    units: [adding, subtracting, numbers200, skipcount, money2, fractions2, measure, time, data, shapes2d, shapes3d, coding],
+    units: [adding, subtracting, numbers200, skipcount, money2, fractions2, measure, time, data, groups, chance, shapes2d, shapes3d, coding],
   },
   // Always in French (it's French practice!).
   { id: 'french', name: 'Français', frName: 'Français', emoji: '🥐', color: '#3d7bfd', forceLang: 'fr', units: [mots, nombres, echo] },

@@ -9,6 +9,8 @@ import perimeter from './units/g3/math/perimeter.js';
 import kitchen from './units/g3/math/kitchen.js';
 import time3 from './units/g3/math/time3.js';
 import data3 from './units/g3/math/data3.js';
+import geometry from './units/g3/math/geometry.js';
+import patterns from './units/g3/math/patterns.js';
 import plants from './units/g3/science/plants.js';
 import forces from './units/g3/science/forces.js';
 import structures from './units/g3/science/structures.js';
@@ -28,7 +30,7 @@ import echo3 from './units/g3/french/echo-farrah.js';
 export const SUBJECTS_G3 = [
   {
     id: 'math3', name: 'Math', frName: 'Les maths', emoji: '🔢', color: '#ff7a59', bilingual: true,
-    units: [multiply, divide, addsub, numbers, fractions, money, perimeter, kitchen, time3, data3],
+    units: [multiply, divide, addsub, numbers, fractions, money, perimeter, kitchen, time3, data3, geometry, patterns],
   },
   // Always in French (it's French practice!).
   { id: 'french3', name: 'Français', frName: 'Français', emoji: '🥐', color: '#3d7bfd', forceLang: 'fr', units: [danse, journal, cuisine, histoires, echo3] },

@@ -218,3 +218,6 @@ export default {
     return pick([() => repeatQ(5), () => repeatQ(5), () => bugQ(5, rand(4, 5)), () => whereEnd(5, 5)])();
   },
 };
+
+// Shared with Farrah's Grade 3 coding questions (g3/math/patterns.js).
+export { DIR, KEYS, run, same, arrows, words, cellKey, grid, walk, mutations, letterOptions };
