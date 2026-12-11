@@ -25,6 +25,8 @@ Both can **tap any word** in a question or hint to hear just that word. This can
 | 🍳 Farrah's Breakfast Kitchen | Mass & capacity | Which unit? (mL, L, g, kg) | Read the measuring cup, recipes | Convert L↔mL and kg↔g, compare |
 | ⏱️ Game Day Schedule | Time | Clocks to 5 min, a.m./p.m. | To the minute, time units | Elapsed time, end time |
 | 📊 Sports Stats | Graphs & probability | Scales of 5 | Pictographs (×5/×10), how many more | Likely/unlikely/certain, most likely |
+| 🪁 Kite Festival | Shapes & symmetry | Name polygons (regular and irregular), count sides and vertices | Right angles, lines of symmetry, odd one out | Fold tests, congruent shapes, riddles, faces/edges/vertices |
+| 🐶 Puppy Parade | Patterns & coding | Repeating patterns, growing by 2/5/10, pick the code | Missing numbers, pattern rules, growing tiles, balance equations, loops | Same pattern new pictures, true/false equations, shorten code into a loop, debug |
 
 ### Mia's Science (Grade 2)
 
@@ -113,6 +115,8 @@ Grown-ups page (🔒) → **Backup & restore**. Copy the backup code, then on th
 | 📏 Gym Meet Measuring | Measuring length | Read the ruler (cm), cm or m? | Compare, estimate real objects | Start anywhere on the ruler, how much longer? |
 | ⏰ Mia's Busy Day | Telling time | O'clock, half past | Quarter past/to, time in words, calendar | 5 minutes, how long does it last? |
 | 📊 Ice Cream Vote | Graphs | Picture graphs | Bar graphs | How many more? How many in all? |
+| 🧁 Mia's Bake Sale | Equal groups & sharing | Count equal groups, are they equal?, share between 2 | Groups of 2/5/10, adding sentences, sharing up to 20, how many boxes | Arrays, switch the order, fair shares, left over or not |
+| 🎡 Mia's Fun Fair | Probability | Impossible, possible, certain | Likely or unlikely, most likely colour | Equally likely, least likely, fair spinners, pick the right bag |
 | 🤖 Robot Dance Party | Coding | Pick the arrow program that reaches the star | Longer programs, tracing, find the bug | Repeat loops, harder bugs |
 
 **Science**

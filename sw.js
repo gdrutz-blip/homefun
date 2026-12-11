@@ -1,5 +1,5 @@
 // Offline support. Network first (so updates show up right away), cache as a fallback.
-const CACHE = 'mia-review-v16';
+const CACHE = 'mia-review-v17';
 const CORE = [
   './', 'index.html', 'manifest.json', 'css/styles.css',
   'js/app.js', 'js/config.js', 'js/util.js', 'js/storage.js', 'js/speech.js', 'js/sound.js',
@@ -24,6 +24,7 @@ const CORE = [
   'js/profiles.js', 'js/subjects-g3.js', 'js/visuals3.js',
   'js/units/g3/math/multiply.js', 'js/units/g3/math/divide.js', 'js/units/g3/math/addsub.js',
   'js/units/g3/math/numbers.js', 'js/units/g3/math/fractions.js', 'js/units/g3/math/money.js',
+  'js/units/math/groups.js', 'js/units/math/chance.js', 'js/units/g3/math/geometry.js', 'js/units/g3/math/patterns.js',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
 ];
 
