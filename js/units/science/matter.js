@@ -32,17 +32,20 @@ const FLOATS = [
   { e: '🍎', n: ['an apple', 'une pomme'] }, { e: '🍃', n: ['a leaf', 'une feuille'] },
   { e: '🪵', n: ['a piece of wood', 'un morceau de bois'] }, { e: '🧽', n: ['a sponge', 'une éponge'] },
   { e: '🎈', n: ['a balloon', 'un ballon gonflé'] }, { e: '🪶', n: ['a feather', 'une plume'] },
+  { e: '🦆', n: ['a rubber duck', 'un canard en caoutchouc'] }, { e: '🧊', n: ['an ice cube', 'un glaçon'] },
 ];
 const SINKS = [
   { e: '🪨', n: ['a rock', 'une roche'] }, { e: '🪙', n: ['a coin', 'une pièce de monnaie'] },
   { e: '🔑', n: ['a key', 'une clé'] }, { e: '⚓', n: ['an anchor', 'une ancre'] },
   { e: '🥄', n: ['a metal spoon', 'une cuillère en métal'] }, { e: '🔩', n: ['a bolt', 'un boulon'] },
+  { e: '🔨', n: ['a hammer', 'un marteau'] }, { e: '🔮', n: ['a glass marble', 'une bille de verre'] },
 ];
 const DISSOLVES = [
   { e: '🧂', n: ['salt', 'le sel'] }, { e: '🍬', n: ['sugar', 'le sucre'] }, { e: '🍫', n: ['hot chocolate powder', 'la poudre de chocolat chaud'] },
+  { e: '🍋', n: ['lemonade powder', 'la poudre de limonade'] },
 ];
 const NO_DISSOLVE = [
-  { e: '🏖️', n: ['sand', 'le sable'] }, { e: '🪨', n: ['pebbles', 'les cailloux'] }, { e: '🔮', n: ['marbles', 'les billes'] }, { e: '🥄', n: ['a spoon', 'une cuillère'] },
+  { e: '🏖️', n: ['sand', 'le sable'] }, { e: '🪨', n: ['pebbles', 'les cailloux'] }, { e: '🔮', n: ['marbles', 'les billes'] }, { e: '🥄', n: ['a spoon', 'une cuillère'] }, { e: '🍚', n: ['uncooked rice', 'le riz cru'] },
 ];
 
 const BADGES = () => L(['🍫 Chocolate lab!', '👩‍🍳 Kitchen science!', '🧪 Experiment time!'], ['🍫 Labo chocolat!', '👩‍🍳 Science en cuisine!', '🧪 L’heure de l’expérience!']);
@@ -84,10 +87,15 @@ const CHANGES = () => [
   { t: L('Water goes into an ice cube tray in the freezer. What happens?', 'On met de l’eau dans un bac à glaçons au congélateur. Que se passe-t-il?'), e: '💧❄️', a: 'freeze' },
   { t: L('Butter is warmed in a frying pan. What happens?', 'Le beurre chauffe dans une poêle. Que se passe-t-il?'), e: '🧈🔥', a: 'melt' },
   { t: L('Melted chocolate goes into the fridge. What happens?', 'Le chocolat fondu va au réfrigérateur. Que se passe-t-il?'), e: '🍫❄️', a: 'freeze' },
+  { t: L('The sun shines all day on a snowman. What happens?', 'Le soleil brille toute la journée sur un bonhomme de neige. Que se passe-t-il?'), e: '⛄☀️', a: 'melt' },
+  { t: L('Cheese on a pizza bakes in a hot oven. What happens?', 'Le fromage d’une pizza cuit dans un four chaud. Que se passe-t-il?'), e: '🧀🔥', a: 'melt' },
+  { t: L('A puddle sits outside on a freezing winter night. What happens?', 'Une flaque d’eau reste dehors par une nuit d’hiver glaciale. Que se passe-t-il?'), e: '💦❄️', a: 'freeze' },
+  { t: L('A rock sits in the warm sun all afternoon. What happens?', 'Une roche reste au soleil tout l’après-midi. Que se passe-t-il?'), e: '🪨☀️', a: 'same' },
+  { t: L('A candle burns for a while. What happens to the wax near the flame?', 'Une chandelle brûle un bon moment. Qu’arrive-t-il à la cire près de la flamme?'), e: '🕯️🔥', a: 'melt' },
 ];
 const CHANGE_OPTS = () => [
-  { value: 'melt', label: L('It melts into a liquid', 'Il fond et devient liquide') },
-  { value: 'freeze', label: L('It hardens into a solid', 'Il durcit et devient solide') },
+  { value: 'melt', label: L('It melts into a liquid', 'Ça fond et devient liquide') },
+  { value: 'freeze', label: L('It hardens into a solid', 'Ça durcit et devient solide') },
   { value: 'same', label: L('Nothing changes', 'Rien ne change') },
 ];
 
@@ -97,7 +105,7 @@ function heatCool() {
     key: `chg-${c.e}`, badge: L('🔥❄️ Hot or cold!', '🔥❄️ Chaud ou froid!'), text: c.t,
     visual: card(`<span class="big-emoji">${c.e}</span>`),
     options: CHANGE_OPTS(), answer: c.a,
-    hint: { text: L('Heat makes solids melt. Cold makes liquids freeze into solids.', 'La chaleur fait fondre les solides. Le froid fait geler les liquides.') },
+    hint: { text: L('Heat can make some solids melt. Cold makes liquids freeze into solids. A rock needs much, much more heat than the sun to melt.', 'La chaleur peut faire fondre certains solides. Le froid fait geler les liquides. Une roche a besoin de bien plus de chaleur que le soleil pour fondre.') },
   });
 }
 
@@ -116,6 +124,36 @@ const FACTS = () => [
     t: L('Which one can you POUR?', 'Lequel peut-on VERSER?'),
     opts: [L('Juice', 'Le jus'), L('A cookie', 'Un biscuit'), L('A spoon', 'Une cuillère')], a: 0,
     hint: L('Liquids flow, so you can pour them.', 'Les liquides coulent, alors on peut les verser.'),
+  },
+  {
+    t: L('Honey and water: which one pours more slowly?', 'Le miel et l’eau : lequel coule le plus lentement?'),
+    opts: [L('Honey', 'Le miel'), L('Water', 'L’eau'), L('They pour the same', 'Ils coulent pareil')], a: 0,
+    hint: L('Some liquids are thick and flow slowly, like honey and syrup.', 'Certains liquides sont épais et coulent lentement, comme le miel et le sirop.'),
+  },
+  {
+    t: L(`${F} spills juice on the table. What does the juice do?`, `${F} renverse du jus sur la table. Que fait le jus?`),
+    opts: [L('It spreads out flat', 'Il s’étale sur la table'), L('It stands up tall', 'Il reste debout bien droit'), L('It keeps the shape of the glass', 'Il garde la forme du verre')], a: 0,
+    hint: L('With no container to hold it, a liquid spreads out.', 'Sans contenant pour le retenir, un liquide s’étale.'),
+  },
+  {
+    t: L('What does a solid always keep, even when you move it?', 'Qu’est-ce qu’un solide garde toujours, même quand on le déplace?'),
+    opts: [L('Its own shape', 'Sa propre forme'), L('The shape of its cup', 'La forme de sa tasse'), L('A puddle', 'Une flaque')], a: 0,
+    hint: L('A spoon is spoon-shaped in a drawer, a bowl or your hand.', 'Une cuillère a la même forme dans un tiroir, un bol ou ta main.'),
+  },
+  {
+    t: L('Sand can be poured, but each tiny grain of sand is a…', 'On peut verser du sable, mais chaque petit grain de sable est un…'),
+    opts: [L('Solid', 'Solide'), L('Liquid', 'Liquide'), L('Drink', 'Breuvage')], a: 0,
+    hint: L('Look closely: every grain keeps its own shape, so it is a solid.', 'Regarde de près : chaque grain garde sa forme, alors c’est un solide.'),
+  },
+  {
+    t: L('To measure milk for pancakes, what is the best tool?', 'Pour mesurer le lait des crêpes, quel est le meilleur outil?'),
+    opts: [L('A measuring cup', 'Une tasse à mesurer'), L('A ruler', 'Une règle'), L('A fork', 'Une fourchette')], a: 0,
+    hint: L('A measuring cup holds a liquid and shows how much there is.', 'Une tasse à mesurer contient le liquide et montre la quantité.'),
+  },
+  {
+    t: L('Why do we keep ice cream in the freezer?', 'Pourquoi garde-t-on la crème glacée au congélateur?'),
+    opts: [L('So it stays solid', 'Pour qu’elle reste solide'), L('So it turns into juice', 'Pour qu’elle devienne du jus'), L('So it gets warm', 'Pour qu’elle se réchauffe')], a: 0,
+    hint: L('Cold keeps ice cream frozen. In a warm room it melts into a liquid.', 'Le froid garde la crème glacée gelée. Dans une pièce chaude, elle fond.'),
   },
 ];
 
@@ -153,7 +191,7 @@ function dissolve() {
     options: shuffle([target, ...others]).map((x) => ({ value: x.e, e: x.e, say: L(...x.n) })),
     answer: target.e,
     revealSay: L(...target.n),
-    hint: { text: L('Salt, sugar and hot chocolate powder dissolve. Sand and stones do not.', 'Le sel, le sucre et la poudre de chocolat se dissolvent. Le sable et les cailloux, non.') },
+    hint: { text: L('Salt, sugar and drink powders dissolve. Sand, stones and rice do not.', 'Le sel, le sucre et les poudres à boisson se dissolvent. Le sable, les cailloux et le riz, non.') },
   });
 }
 
@@ -172,7 +210,7 @@ export default {
   get levels() {
     return {
       mild: { kid: L('Solid or liquid?', 'Solide ou liquide?'), parent: 'Classifying everyday objects as solids or liquids.' },
-      medium: { kid: L('Melting, freezing and pouring', 'Fondre, geler et verser'), parent: 'Effects of heating/cooling (melting, freezing); liquids take the shape of their container.' },
+      medium: { kid: L('Melting, freezing and pouring', 'Fondre, geler et verser'), parent: 'Effects of heating/cooling (melting, freezing, no change); liquids take the shape of their container and spread out; thick and runny liquids; solids keep their shape (even grains of sand); measuring liquids.' },
       spicy: { kid: L('Sink, float and dissolve', 'Couler, flotter et dissoudre'), parent: 'Predicting sink/float; which solids dissolve in water; mixed review.' },
     };
   },
